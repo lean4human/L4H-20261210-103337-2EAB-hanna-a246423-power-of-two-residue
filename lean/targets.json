@@ -24,6 +24,30 @@
           "value": "这一猜想确定了定义级数每个系数模 4 的余数。正次数项的余数为 2 恰好发生在从 4 起的二的幂处。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is the separate constant case. Positive indices one through three are outside the residue-two support. The first supported index is four.",
+        "correspondence": {
+          "conclusion": "Every coefficient is integral. The constant coefficient is one. The residue is two modulo four exactly on the stated positive powers, and zero on their positive complement.",
+          "correspondence": "Unfolding the series identifies each coefficient with the finite truncation of the source sum. The integer witness and two modular clauses then give the displayed residue law at that coefficient.",
+          "definitions": "The squared-binomial factors at 2x and 3x, the inverse denominator with exponent 2j+1, and ordinary coefficient extraction are identical in meaning to the Lean summand and series.",
+          "hypotheses": "The coefficients are defined for all nonnegative indices. The congruence cases apply at positive indices and the two-residue support requires an exponent at least two.",
+          "reviewer": "site-review-PthlE_KEjugZYpfxoRRKuhyaLYpLWrSKM1AOYjY-foA",
+          "scope": "The audit covers Hanna’s full A246423 conjecture and treats the distinct A246056 conjecture as a companion entry. The fixed TrureTuring theorem proves the complete A246423 target.",
+          "source_statement": "A246423 Name gives the generating function, OFFSET starts at zero, and the sole COMMENTS conjecture gives the full modulo-four law and the value at zero."
+        },
+        "dependencies": "Mathlib supplies formal power series, finite sums, the binomial coefficient and integer modular equality. The independent TrureTuring citation belongs to the solution file.",
+        "domains": "The generating series has rational coefficients, n and k are natural indices, and the modular equalities concern the integer represented by the coefficient.",
+        "evidence": {
+          "audit_sha256": "c0b388b6875c6e32aa2707dbd5b63597fbca9afb9bb94846d12f06286790f588",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a72a078d951a65eb5de87f43e787692b71dff168c34e3ec9da2fec2ab19713fd"
+        },
+        "nonvacuity": "The coefficientwise definition applies at every natural degree. Both positive cases occur, with n = 4 in the support and n = 1 in its complement.",
+        "preparer": "site-publication-69839190a9e82cf6b7ebf319680330bfdbb96dbd",
+        "reviewer": "site-review-PthlE_KEjugZYpfxoRRKuhyaLYpLWrSKM1AOYjY-foA",
+        "source_sha256": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255",
+        "target_digest": "0f263fb1bb1d9665bb2b05efa1bcb3d140fc2baa9761a9f6f945066a45c9ae22"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "69839190a9e82cf6b7ebf319680330bfdbb96dbd",
         "sha256": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f263fb1bb1d9665bb2b05efa1bcb3d140fc2baa9761a9f6f945066a45c9ae22"
     }
   }
