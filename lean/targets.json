@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103337-2EAB-hanna-a246423-power-of-two-residue",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define the term $a(n)$ of OEIS A246423 by\n$$\nQ_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k,\\qquad\nF(x)=\\sum_{j\\geq 0}\\frac{x^j Q_j(2x)Q_j(3x)}{(1-3x)^{2j+1}},\n\\qquad a(n)=[x^n]F(x).\n$$\nShow that all $a(n)$ are integers and $a(0)=1$. For every integer $n\\geq 1$, prove that $a(n)\\equiv 2\\pmod{4}$ holds exactly when $n=2^k$ for some integer $k\\geq 2$, and that $a(n)\\equiv 0\\pmod{4}$ at every other positive index.",
+          "title": "Hanna’s power-of-two residue conjecture for OEIS A246423",
+          "value": "The conjecture determines the residue modulo four of every coefficient of the defining series. In positive degree, the residue two occurs exactly at the powers of two starting at four."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，按下式定义 OEIS A246423 的第 $n$ 项 $a(n)$。\n$$\nQ_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k,\\qquad\nF(x)=\\sum_{j\\geq 0}\\frac{x^j Q_j(2x)Q_j(3x)}{(1-3x)^{2j+1}},\n\\qquad a(n)=[x^n]F(x).\n$$\n证明所有 $a(n)$ 均为整数且 $a(0)=1$。对每个整数 $n\\geq 1$，证明 $a(n)\\equiv 2\\pmod{4}$ 当且仅当存在整数 $k\\geq 2$ 使得 $n=2^k$，并证明其余正下标均满足 $a(n)\\equiv 0\\pmod{4}$。",
+          "title": "Hanna 关于 OEIS A246423 模 4 余数的二的幂猜想",
+          "value": "这一猜想确定了定义级数每个系数模 4 的余数。正次数项的余数为 2 恰好发生在从 4 起的二的幂处。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, sole comment, “a(n) == 2 (mod 4) iff n = 2^k for k>=2, and a(n) == 0 (mod 4) elsewhere except at a(0)=1 (conjecture).” Name gives the generating function and OFFSET gives the starting index 0.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna poses the conjecture in OEIS A246423. The fixed TrureTuring theorem D5.S1.Recurrence.Invariants.HannaLegendreCentralBinomialModFour.result proves the full conjecture, including integrality and the congruence at every index.",
+        "revision": "69839190a9e82cf6b7ebf319680330bfdbb96dbd",
+        "sha256": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255"
+      },
+      "state": "preparing",
+      "target_digest": "0f263fb1bb1d9665bb2b05efa1bcb3d140fc2baa9761a9f6f945066a45c9ae22"
+    }
+  }
 }
