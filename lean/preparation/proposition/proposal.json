@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nQ_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k,\\qquad\nF(x)=\\sum_{j\\geq 0}\\frac{x^j Q_j(2x)Q_j(3x)}{(1-3x)^{2j+1}},\n\\qquad a(n)=[x^n]F(x).\n$$",
+      "id": "binomial-summands",
+      "lean_fragment": "noncomputable def hannaA246423Term (n : ℕ) : PowerSeries ℚ :=\n  X ^ n * ((1 - 3 * X : PowerSeries ℚ) ^ (2 * n + 1))⁻¹ *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 2 ^ k) * X ^ k) *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 3 ^ k) * X ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generating function is taken in $\\mathbb{Q}[[x]]$. The notation $[x^n]$ extracts the coefficient of $x^n$. Each denominator has constant coefficient $1$",
+      "id": "formal-denominators",
+      "lean_fragment": "((1 - 3 * X : PowerSeries ℚ) ^ (2 * n + 1))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $[x^n]$ extracts the coefficient of $x^n$. Each denominator has constant coefficient $1$, and only summands with $0\\leq j\\leq n$ contribute to $a(n)$.",
+      "id": "coefficient-extraction",
+      "lean_fragment": "noncomputable def hannaA246423Series : PowerSeries ℚ :=\n  mk fun m => coeff m (∑ n ∈ Finset.range (m + 1), hannaA246423Term n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that all $a(n)$ are integers and $a(0)=1$. For every integer $n\\geq 1$",
+      "id": "index-domain",
+      "lean_fragment": "coeff 0 hannaA246423Series = 1 ∧\n    ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that all $a(n)$ are integers and $a(0)=1$.",
+      "id": "integer-values",
+      "lean_fragment": "∃ z : ℤ, coeff n hannaA246423Series = (z : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that all $a(n)$ are integers and $a(0)=1$.",
+      "id": "constant-coefficient",
+      "lean_fragment": "coeff 0 hannaA246423Series = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\geq 1$, prove that $a(n)\\equiv 2\\pmod{4}$ holds exactly when $n=2^k$ for some integer $k\\geq 2$",
+      "id": "residue-two-equivalence",
+      "lean_fragment": "(z ≡ 2 [ZMOD 4] ↔ ∃ k : ℕ, 2 ≤ k ∧ n = 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $a(n)\\equiv 0\\pmod{4}$ at every other positive index.",
+      "id": "complement-residue-zero",
+      "lean_fragment": "((¬ ∃ k : ℕ, 2 ≤ k ∧ n = 2 ^ k) → z ≡ 0 [ZMOD 4])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69839190a9e82cf6b7ebf319680330bfdbb96dbd",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the complete coefficient sequence, its integrality, its degree-zero value, and both positive-index residue cases in one proposition.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A246423. The entry author line is dated 25 August 2014. TrureTuring supplied the fixed Lean result cited in the publication.",
+      "motivation": "The binary shape of an index determines the residue modulo four of its coefficient in Hanna’s binomial generating series.",
+      "statement": "For each nonnegative integer $n$, define the term $a(n)$ of OEIS A246423 by\n$$\nQ_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k,\\qquad\nF(x)=\\sum_{j\\geq 0}\\frac{x^j Q_j(2x)Q_j(3x)}{(1-3x)^{2j+1}},\n\\qquad a(n)=[x^n]F(x).\n$$\nShow that all $a(n)$ are integers and $a(0)=1$. For every integer $n\\geq 1$, prove that $a(n)\\equiv 2\\pmod{4}$ holds exactly when $n=2^k$ for some integer $k\\geq 2$, and that $a(n)\\equiv 0\\pmod{4}$ at every other positive index.",
+      "title": "Hanna’s power-of-two residue conjecture for OEIS A246423"
+    },
+    "zh": {
+      "contribution": "形式化目标固定了完整的系数定义，并在同一命题中保留整数性、零次系数和正下标上的两类余数。",
+      "credit": "Paul D. Hanna 在 OEIS A246423 提出此猜想，条目署名日期为 2014 年 8 月 25 日。已有 Lean 解答由 TrureTuring 提供。",
+      "motivation": "Hanna 的二项式生成级数中，正下标系数模四的余数由该下标是否为从四开始的二的幂决定。",
+      "statement": "对每个非负整数 $n$，按下式定义 OEIS A246423 的第 $n$ 项 $a(n)$。\n$$\nQ_j(t)=\\sum_{k=0}^{j}\\binom{j}{k}^{2}t^k,\\qquad\nF(x)=\\sum_{j\\geq 0}\\frac{x^j Q_j(2x)Q_j(3x)}{(1-3x)^{2j+1}},\n\\qquad a(n)=[x^n]F(x).\n$$\n证明所有 $a(n)$ 均为整数且 $a(0)=1$。对每个整数 $n\\geq 1$，证明 $a(n)\\equiv 2\\pmod{4}$ 当且仅当存在整数 $k\\geq 2$ 使得 $n=2^k$，并证明其余正下标均满足 $a(n)\\equiv 0\\pmod{4}$。",
+      "title": "Hanna 关于 OEIS A246423 模 4 余数的二的幂猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103337-2EAB-hanna-a246423-power-of-two-residue",
+  "review_scope": {
+    "boundary_cases": "Zero is the separate constant case. Positive indices one through three are outside the residue-two support. The first supported index is four.",
+    "correspondence": {
+      "conclusion": "Every coefficient is integral. The constant coefficient is one. The residue is two modulo four exactly on the stated positive powers, and zero on their positive complement.",
+      "correspondence": "Unfolding the series identifies each coefficient with the finite truncation of the source sum. The integer witness and two modular clauses then give the displayed residue law at that coefficient.",
+      "definitions": "The squared-binomial factors at 2x and 3x, the inverse denominator with exponent 2j+1, and ordinary coefficient extraction are identical in meaning to the Lean summand and series.",
+      "hypotheses": "The coefficients are defined for all nonnegative indices. The congruence cases apply at positive indices and the two-residue support requires an exponent at least two.",
+      "reviewer": "site-review-PthlE_KEjugZYpfxoRRKuhyaLYpLWrSKM1AOYjY-foA",
+      "scope": "The audit covers Hanna’s full A246423 conjecture and treats the distinct A246056 conjecture as a companion entry. The fixed TrureTuring theorem proves the complete A246423 target.",
+      "source_statement": "A246423 Name gives the generating function, OFFSET starts at zero, and the sole COMMENTS conjecture gives the full modulo-four law and the value at zero."
+    },
+    "dependencies": "Mathlib supplies formal power series, finite sums, the binomial coefficient and integer modular equality. The independent TrureTuring citation belongs to the solution file.",
+    "domains": "The generating series has rational coefficients, n and k are natural indices, and the modular equalities concern the integer represented by the coefficient.",
+    "nonvacuity": "The coefficientwise definition applies at every natural degree. Both positive cases occur, with n = 4 in the support and n = 1 in its complement.",
+    "preparer": "site-publication-69839190a9e82cf6b7ebf319680330bfdbb96dbd",
+    "reviewer": "site-review-PthlE_KEjugZYpfxoRRKuhyaLYpLWrSKM1AOYjY-foA",
+    "source_sha256": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255",
+    "target_digest": "0f263fb1bb1d9665bb2b05efa1bcb3d140fc2baa9761a9f6f945066a45c9ae22"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, sole comment, “a(n) == 2 (mod 4) iff n = 2^k for k>=2, and a(n) == 0 (mod 4) elsewhere except at a(0)=1 (conjecture).” Name gives the generating function and OFFSET gives the starting index 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna poses the conjecture in OEIS A246423. The fixed TrureTuring theorem D5.S1.Recurrence.Invariants.HannaLegendreCentralBinomialModFour.result proves the full conjecture, including integrality and the congruence at every index.",
+    "revision": "69839190a9e82cf6b7ebf319680330bfdbb96dbd",
+    "sha256": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255"
+  },
+  "source_digest": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255",
+  "sources": {
+    "README.md": {
+      "sha256": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries Finset\n\n/-- The summand of index n in the generating series of OEIS A246423. -/\nnoncomputable def hannaA246423Term (n : ℕ) : PowerSeries ℚ :=\n  X ^ n * ((1 - 3 * X : PowerSeries ℚ) ^ (2 * n + 1))⁻¹ *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 2 ^ k) * X ^ k) *\n    (∑ k ∈ Finset.range (n + 1), C ((n.choose k : ℚ) ^ 2 * 3 ^ k) * X ^ k)\n\n/-- The coefficient of degree m uses the summands with indices at most m. -/\nnoncomputable def hannaA246423Series : PowerSeries ℚ :=\n  mk fun m => coeff m (∑ n ∈ Finset.range (m + 1), hannaA246423Term n)\n\n/-- Hanna's modulo four conjecture for OEIS A246423. -/\ndef wishpool_target_prop : Prop :=\n  coeff 0 hannaA246423Series = 1 ∧\n    ∀ n : ℕ, 0 < n →\n      ∃ z : ℤ, coeff n hannaA246423Series = (z : ℚ) ∧\n        (z ≡ 2 [ZMOD 4] ↔ ∃ k : ℕ, 2 ≤ k ∧ n = 2 ^ k) ∧\n        ((¬ ∃ k : ℕ, 2 ≤ k ∧ n = 2 ^ k) → z ≡ 0 [ZMOD 4])\n",
+    "state": "preparing",
+    "target_digest": "0f263fb1bb1d9665bb2b05efa1bcb3d140fc2baa9761a9f6f945066a45c9ae22"
+  },
+  "target_id": "proposition"
+}

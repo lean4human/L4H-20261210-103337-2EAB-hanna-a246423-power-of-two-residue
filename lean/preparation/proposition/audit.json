@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For j = 0 each finite sum has its k = 0 term, which equals one, and the denominator exponent is one.",
+      "clause": "binomial-summands",
+      "conclusion": "The summand is x^j times the inverse of (1-3x) raised to 2j+1 times the two polynomial factors, in full agreement with the Name field.",
+      "definitions": "Q_j(t) is the polynomial with coefficient binom(j,k) squared at t^k. Substituting 2x and 3x gives the two finite sums in the target.",
+      "dependencies": "The target uses Mathlib natural binomial coefficients cast into the rationals and rational power series multiplication and inversion.",
+      "hypotheses": "All three sums use nonnegative indices, with the upper bound j applying only to each inner sum. Finset.range (n + 1) includes n.",
+      "nonvacuity": "The natural index j = 0 occurs in the outer sum and contributes its summand to the coefficient of degree zero.",
+      "quantifiers": "The outer sum runs over each natural-number index j. Each of its two binomial sums uses every k from zero through j.",
+      "scope_and_credit": "The defining expression comes from the Name field of Paul D. Hanna’s OEIS A246423 entry. The local polynomial notation abbreviates its two factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator for index zero is 1-3x and has the same constant coefficient one as every later denominator.",
+      "clause": "formal-denominators",
+      "conclusion": "The constant coefficient one supplies a unit in the rational coefficient field, so the Lean inverse represents division by the displayed denominator.",
+      "definitions": "PowerSeries ℚ is the ring of formal power series with rational coefficients, and the superscript inverse denotes formal inversion in that ring.",
+      "dependencies": "This interpretation uses formal power series operations in Mathlib. Coefficients are defined algebraically without an analytic convergence premise.",
+      "hypotheses": "The constant coefficient is one for every denominator because the base 1-3x has constant coefficient one and the exponent is a natural number.",
+      "nonvacuity": "The fixed denominator meets the unit condition at every summand index, and every formal inverse used in the definition is defined.",
+      "quantifiers": "For each natural summand index j, the denominator is the rational formal series (1-3x) to the power 2j+1.",
+      "scope_and_credit": "The denominator and its exponent are from A246423 Name. The frozen assumptions spell out the formal interpretation of that same expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the finite range contains precisely index zero. At every m the term with index m is included.",
+      "clause": "coefficient-extraction",
+      "conclusion": "The coefficient defined by mk is exactly a(m) as obtained by extracting the degree-m coefficient from the source generating function.",
+      "definitions": "The operator coeff m extracts the coefficient of X^m. The constructor mk assembles a rational power series from these coefficients.",
+      "dependencies": "This clause uses the summand definition and Mathlib coefficient extraction, the finite range, and the power-series constructor.",
+      "hypotheses": "Each summand contains X raised to its index and the other factors have only nonnegative powers, so indices greater than m contribute zero.",
+      "nonvacuity": "Every natural degree gives a nonempty finite range. The definition therefore supplies a coefficient at zero and at each positive index.",
+      "quantifiers": "For each natural degree m, the finite sum includes all natural summand indices up to and including m.",
+      "scope_and_credit": "The finite sum is the coefficientwise interpretation of the infinite generating function in A246423 Name, with the zero start in OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is explicitly included. The positive-index condition begins at one and covers two and three before the first allowed power four.",
+      "clause": "index-domain",
+      "conclusion": "The target covers every index from the zero offset, assigning the constant coefficient separately and applying both residue clauses at positive indices.",
+      "definitions": "The nonnegative integer indices of the manuscript are exactly the natural-number indices accepted by coeff and by the quantified target.",
+      "dependencies": "The index split relies on the standard order on natural numbers and uses the same coefficient sequence in both conjuncts.",
+      "hypotheses": "The condition 0 < n on natural numbers is equivalent to n ≥ 1 in the English and Chinese statements.",
+      "nonvacuity": "The positive-index premise holds at n = 1, and the separate constant equation gives an obligation at the zero index.",
+      "quantifiers": "The zero clause precedes a universal quantifier over natural n with the lower bound 0 < n on the positive-index obligations.",
+      "scope_and_credit": "The domain follows the initial zero in A246423 OFFSET and the separate a(0)=1 case in the COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is integral by the rational equality with one. At one and every succeeding natural index the target explicitly requires an integer witness.",
+      "clause": "integer-values",
+      "conclusion": "The rational coefficient is integral at every index, and the same z appearing in its coercion equation is used in both congruence obligations.",
+      "definitions": "The equation identifies a rational coefficient with the image of an integer under the canonical coercion from ℤ into ℚ.",
+      "dependencies": "The claim uses the integer-to-rational coercion and the rational series definition. The frozen statement includes integrality explicitly.",
+      "hypotheses": "The integer witness is a conclusion at every positive index. The positive hypothesis only selects the separate universal branch.",
+      "nonvacuity": "The witness is tied to the actual coefficient by equality. Injectivity of the integer embedding fixes its value for any given coefficient.",
+      "quantifiers": "Each positive n has its own existential integer z under the universal quantifier, and the constant equation supplies the integer one at n = 0.",
+      "scope_and_credit": "OEIS A246423 records an integer sequence and states congruences of its terms. This clause makes that setting explicit for the rational construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero only summand zero can contribute, and both binomial factors and the inverse denominator have constant coefficient one.",
+      "clause": "constant-coefficient",
+      "conclusion": "The target states exact equality with one, preserving the exact a(0)=1 exception in A246423 COMMENTS.",
+      "definitions": "The expression coeff 0 extracts the constant term of the same series used in all later clauses.",
+      "dependencies": "The constant-coefficient operation is Mathlib coeff at zero on the rational formal power series hannaA246423Series.",
+      "hypotheses": "The zero-index equality is unconditional. The positive-index bound on n applies to the separate universal conjunct.",
+      "nonvacuity": "The clause requires a definite value for an actual coefficient of the fixed generating function and gives its integrality as well.",
+      "quantifiers": "The first conjunct concerns the single index zero and precedes the quantifier for positive indices.",
+      "scope_and_credit": "A246423 COMMENTS explicitly identifies a(0)=1 as the exceptional starting value, and OFFSET gives zero as the first index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponents zero and one are excluded by the lower bound. The first included exponent is two, which gives n = 4.",
+      "clause": "residue-two-equivalence",
+      "conclusion": "The biconditional preserves both directions of the source iff, from residue two to the power condition and from the power condition to residue two.",
+      "definitions": "The integer congruence z ≡ 2 [ZMOD 4] is residue two modulo four for the value identified with the coefficient by the equality.",
+      "dependencies": "The congruence uses Mathlib integer modular equality, with the same integer witness as in the coefficient equation.",
+      "hypotheses": "The outer branch requires n > 0 and the power condition requires k ≥ 2. Any integer exponent meeting that bound is a natural number.",
+      "nonvacuity": "The support condition has the witness k = 2 at n = 4 and the positive universal domain also contains indices outside that support.",
+      "quantifiers": "For each positive natural n the target compares the integer coefficient witness to two and existentially quantifies a natural exponent k.",
+      "scope_and_credit": "This is the residue-two equivalence of Paul D. Hanna’s sole A246423 COMMENTS conjecture, including its exponent threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices one, two and three are in the complement. The original exceptional zero retains its exact value from the first conjunct.",
+      "clause": "complement-residue-zero",
+      "conclusion": "The target forces residue zero at each positive index outside the power support, capturing the separate elsewhere requirement.",
+      "definitions": "The term z is the integer equal to the rational coefficient after coercion, and its congruence to zero denotes divisibility by four.",
+      "dependencies": "This conclusion uses integer modular equality and shares its integer witness and exponent predicate with the residue-two equivalence.",
+      "hypotheses": "Within the positive-index branch the relevant premise is the absence of an exponent k ≥ 2 with n = 2^k.",
+      "nonvacuity": "The complementary premise holds at n = 1 because every natural power with exponent at least two is at least four.",
+      "quantifiers": "For every positive index the complement is the negation of the complete existential power condition, including the bound on k.",
+      "scope_and_credit": "The word elsewhere in A246423 COMMENTS supplies this clause. Its explicit zero-index exception fixes the scope to positive indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a72a078d951a65eb5de87f43e787692b71dff168c34e3ec9da2fec2ab19713fd",
+  "repository": "lean4human/L4H-20261210-103337-2EAB-hanna-a246423-power-of-two-residue",
+  "reviewer_operation": "site-review-PthlE_KEjugZYpfxoRRKuhyaLYpLWrSKM1AOYjY-foA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A246423 Name, OFFSET and sole COMMENTS clause are all reflected in the frozen manuscript and its Lean target. The eight clauses cover the two finite squared-binomial factors, the denominator and its invertibility, the coefficientwise truncation, the natural index domain, integrality, the exact value at zero, both directions of the residue-two equivalence, and the residue-zero implication on the positive complement. The integer witness is shared by the congruence clauses. The separate A246056 COMMENTS conjecture concerns another generating series and another modulus.",
+  "source_digest": "cb82925ea4899b2587f877f660cd3475f1dffa7c82d02c4898520d7c5d318255",
+  "target_id": "proposition"
+}
